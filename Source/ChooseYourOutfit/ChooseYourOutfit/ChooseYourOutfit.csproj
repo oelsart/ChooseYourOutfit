@@ -11,16 +11,16 @@
     <GenerateDocumentationFile>false</GenerateDocumentationFile>
     <GenerateDependencyFile>false</GenerateDependencyFile>
 	</PropertyGroup>
-	<PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+	<PropertyGroup Condition="'$(Configuration)'=='Debug'">
     <Optimize>false</Optimize>
     <DebugType>embedded</DebugType>
 	</PropertyGroup>
-	<PropertyGroup Condition=" '$(Configuration)' == 'Release' ">
+	<PropertyGroup Condition="'$(Configuration)'=='Release'">
 	  <Optimize>true</Optimize>
 	</PropertyGroup>
 	<ItemGroup>
-	  <PackageReference Include="Krafs.Rimworld.Ref" Version="1.7.4977-alpha.1" />
-	  <PackageReference Include="Lib.Harmony" Version="3.0.0-rc.3" />
+	  <PackageReference Include="Krafs.Rimworld.Ref" Version="1.7.*" />
+	  <PackageReference Include="Lib.Harmony" Version="3.0.*-*" />
 	</ItemGroup>
 
 </Project>
