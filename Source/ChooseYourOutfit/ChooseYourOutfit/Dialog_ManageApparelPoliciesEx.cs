@@ -159,10 +159,7 @@ public sealed class Dialog_ManageApparelPoliciesEx : Dialog_ManageApparelPolicie
 	}
 
 	// Outfittedパッチでgetterを使いたいのでpublicに公開
-	public new ApparelPolicy SelectedPolicy
-	{
-		get => base.SelectedPolicy;
-	}
+	public new ApparelPolicy SelectedPolicy => base.SelectedPolicy;
 
 	public Pawn SelectedPawn { get; private set; }
 

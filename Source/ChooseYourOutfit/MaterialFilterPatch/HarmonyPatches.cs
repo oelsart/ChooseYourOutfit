@@ -13,7 +13,7 @@ internal class HarmonyPatches
     static HarmonyPatches()
     {
         var harmony = new Harmony("com.harmony.rimworld.chooseyouroutfit.materialfilterpatch");
-        harmony.PatchAll();
+        harmony.PatchAll(Assembly.GetExecutingAssembly());
     }
 }
 

@@ -23,7 +23,7 @@
   </ItemGroup>
   <ItemGroup>
     <Reference Include="MaterialFilter">
-      <HintPath>..\..\..\..\..\..\..\workshop\content\294100\3698331639\1.6\Assemblies\MaterialFilter.dll</HintPath>
+      <HintPath>..\..\..\..\..\..\..\workshop\content\294100\3698331639\1.7\Assemblies\MaterialFilter.dll</HintPath>
       <Private>False</Private>
     </Reference>
   </ItemGroup>

@@ -9,13 +9,13 @@ public static class SVGInterpreter
     public static Dictionary<string, List<List<Vector2>>> SVGToPolygons(XDocument svg)
     {
         var result = new Dictionary<string, List<List<Vector2>>>();
-        var nspace = svg.Root.Name.Namespace;
-        var paths = svg.Descendants(nspace + "path");
+        var @namespace = svg.Root?.Name.Namespace;
+        var paths = svg.Descendants((@namespace ?? XNamespace.None) + "path");
 
         foreach (var path in paths)
         {
-            var id = path.Attribute("id").Value;
-            var polygons = PathToPolygons(path.Attribute("d").Value);
+            var id = path.Attribute("id")?.Value ?? "";
+            var polygons = PathToPolygons(path.Attribute("d")?.Value);
             result[id] = polygons;
         }
         return result;
@@ -23,7 +23,12 @@ public static class SVGInterpreter
 
     public static Rect GetViewBox(XDocument svg)
     {
-        var value = svg.Root.Attribute("viewBox").Value.Split(' ').Select(float.Parse).ToList();
+        var value = svg.Root?.Attribute("viewBox")?.Value.Split(' ').Select(float.Parse).ToList();
+        if (value is not { Count: 4 })
+				{
+						Log.Error("[ChooseYourOutfit] Invalid SVG file for ButtonColliders");
+						return new Rect(0, 0, 1, 1);
+				}
         return new Rect(value[0], value[1], value[2], value[3]);
     }
 
@@ -102,9 +107,9 @@ public static class SVGInterpreter
             else if (v is "Z" or "z")
             {
                 current = initial;
-                if (polygon != null)
+                if (polygon is not null)
                 {
-                    polygon?.Add(current);
+                    polygon.Add(current);
                     result.Add(polygon);
                 }
             }

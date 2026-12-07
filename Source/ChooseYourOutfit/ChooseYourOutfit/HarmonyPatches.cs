@@ -14,7 +14,7 @@ internal static class HarmonyPatches
 	static HarmonyPatches()
 	{
 		Instance = new Harmony("com.harmony.rimworld.chooseyouroutfit");
-		Instance.PatchAll();
+		Instance.PatchAll(Assembly.GetExecutingAssembly());
 	}
 }
 
