@@ -2,6 +2,7 @@
 using RimWorld;
 using System.Reflection;
 using System.Reflection.Emit;
+using UnityEngine;
 using Verse;
 
 namespace ChooseYourOutfit;
@@ -15,6 +16,59 @@ internal static class HarmonyPatches
 	{
 		Instance = new Harmony("com.harmony.rimworld.chooseyouroutfit");
 		Instance.PatchAll(Assembly.GetExecutingAssembly());
+	}
+}
+
+[HarmonyPatch(typeof(Dialog_ManagePolicies<ApparelPolicy>), "DoPolicyListing")]
+internal static class Patch_ApparelPolicyListingOrder_DoPolicyListing
+{
+	internal static bool Applied { get; private set; }
+
+	private static List<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
+	{
+		Applied = false;
+		List<CodeInstruction> codes = [.. instructions];
+		var matches = codes.Where(c => c.operand is MethodInfo method &&
+		                              method.DeclaringType == typeof(Enumerable) &&
+		                              method.Name == nameof(Enumerable.ThenBy)).ToList();
+		var button = AccessTools.Method(typeof(Widgets), nameof(Widgets.ButtonInvisible));
+		var buttons = codes.Where(c => c.Calls(button)).ToList();
+		if (matches.Count != 1 || buttons.Count != 1)
+		{
+			Log.Error("[ChooseYourOutfit] Could not locate apparel policy listing hooks; policy reordering is disabled.");
+			return codes;
+		}
+
+		ReplaceCall(matches[0], nameof(OrderPolicies));
+		ReplaceCall(buttons[0], nameof(DrawRowButton));
+		Applied = true;
+		return codes;
+
+		void ReplaceCall(CodeInstruction call, string method)
+		{
+			var loadDialog = new CodeInstruction(OpCodes.Ldarg_0)
+				.MoveLabelsFrom(call)
+				.MoveBlocksFrom(call);
+			codes.Insert(codes.IndexOf(call), loadDialog);
+			call.operand = AccessTools.Method(typeof(Patch_ApparelPolicyListingOrder_DoPolicyListing), method);
+		}
+	}
+
+	private static IEnumerable<ApparelPolicy> OrderPolicies(IOrderedEnumerable<ApparelPolicy> policies,
+		Func<ApparelPolicy, string> keySelector, Dialog_ManagePolicies<ApparelPolicy> dialog)
+	{
+		return dialog is Dialog_ManageApparelPoliciesEx ex && !ChooseYourOutfit.Settings.disableAddedUI &&
+		       ex.policyReorderWidget.ManualOrder
+			? Current.Game.outfitDatabase.AllOutfits
+			: policies.ThenBy(keySelector);
+	}
+
+	private static bool DrawRowButton(Rect rect, bool doMouseoverSound, Dialog_ManagePolicies<ApparelPolicy> dialog)
+	{
+		if (dialog is Dialog_ManageApparelPoliciesEx ex && !ChooseYourOutfit.Settings.disableAddedUI &&
+		    ex.policyReorderWidget.ManualOrder)
+			ex.policyReorderWidget.DrawRow(dialog, rect);
+		return Widgets.ButtonInvisible(rect, doMouseoverSound);
 	}
 }
 

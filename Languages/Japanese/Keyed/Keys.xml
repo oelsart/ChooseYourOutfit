@@ -10,6 +10,8 @@
   <CYO.ApplyQuality>品質フィルターを適用</CYO.ApplyQuality>
   <CYO.SelectedApparels>選択した衣服</CYO.SelectedApparels>
   <CYO.Preview>プレビュー</CYO.Preview>
+  <CYO.PolicySort.Label>並び順: 名前順 (バニラ)</CYO.PolicySort.Label>
+  <CYO.PolicySort.Manual>並び順: 手動</CYO.PolicySort.Manual>
   <CYO.RemoveApparelFromFilter>{0} を {1} から除外する</CYO.RemoveApparelFromFilter>
   <CYO.AddApparelToFilter>{0} を {1} に追加する</CYO.AddApparelToFilter>
   <CYO.AddApparelToAllPolicies>全てのポリシーに {0} を追加する</CYO.AddApparelToAllPolicies>
@@ -34,6 +36,7 @@
   <CYO.Tip.SortButton>このステータスの値で衣服リストをソートできます.\n情報カードの素材ボタンで選択した素材の値でソートされることに注意して下さい.</CYO.Tip.SortButton>
   <CYO.Tip.PinButton>ピン留めしたステータス項目を一番上に固定しておくことができます.</CYO.Tip.PinButton>
   <CYO.Tip.ApplyToFilter>ポーンが着ている服をフィルターに適用します.\n着ていないものは不許可に設定されます.</CYO.Tip.ApplyToFilter>
+  <CYO.Tip.PolicySort>名前順（バニラ）と保存されたリスト順を切り替えます.\nソートなしの場合はポリシーのハンドルをドラッグして並べ替えられます. デフォルトのポリシーは先頭に固定されます.</CYO.Tip.PolicySort>
   
   <CYO.AddBills>加工台に加工指示を追加</CYO.AddBills>
   <CYO.AddBillsConfirm.Desc>選択された衣服を作る加工指示をマップ上の加工台に追加します.\n本当に実行しますか?</CYO.AddBillsConfirm.Desc>
@@ -47,6 +50,7 @@
   <CYO.AddBills.Success>加工指示の作成に成功しました!</CYO.AddBills.Success>
   
   <CYO.Settings.DisableAddedUI>MODで追加されるUIを無効にする.</CYO.Settings.DisableAddedUI>
+  <CYO.Settings.DefaultManualPolicyOrder>衣服ポリシーを開くときの並び順をソートなしにする（オフ: 名前順、バニラ）.</CYO.Settings.DefaultManualPolicyOrder>
   <CYO.Settings.CollapseByLayer>選択した衣服リストはデフォルトでレイヤーごとに折り畳まれる.</CYO.Settings.CollapseByLayer>
   <CYO.Settings.SyncFilter>選択した衣服をリアルタイムでフィルターに同期する（オフならボタンで同期する).</CYO.Settings.SyncFilter>
   <CYO.Settings.ApparelListMode>衣服リストの内選択した衣服と一緒に着られないものを非表示にする.</CYO.Settings.ApparelListMode>

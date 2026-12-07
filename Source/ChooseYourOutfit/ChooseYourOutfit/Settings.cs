@@ -21,26 +21,28 @@ public class Settings : ModSettings
 	public bool applyQuality;
 	public bool showApparelCount = true;
 	public bool addFloatMenu = true;
+	public bool defaultManualPolicyOrder;
 
 	public override void ExposeData()
 	{
-		Scribe_Values.Look(ref disableAddedUI, "disableAddedUI");
-		Scribe_Values.Look(ref collapseByLayer, "collapseByLayer", true);
-		Scribe_Values.Look(ref syncFilter, "syncFilter", true);
-		Scribe_Values.Look(ref apparelListMode, "apparelListMode");
-		Scribe_Values.Look(ref moveToBottom, "moveToBottom");
-		Scribe_Values.Look(ref hideUnregistrable, "hideUnregistrable");
-		Scribe_Values.Look(ref showAddBillsButton, "showAddBillsButton", true);
-		Scribe_Values.Look(ref ignoreBillLimit, "ignoreBillLimit");
-		Scribe_Values.Look(ref showTooltips, "showTooltips", true);
-		Scribe_Values.Look(ref currentlyResearched, "currentlyResearched");
-		Scribe_Values.Look(ref showResearchedButton, "showResearchedButton", true);
-		Scribe_Values.Look(ref currentlyInStorage, "currentlyInStorage");
-		Scribe_Values.Look(ref applyHitPoints, "applyHitPoints");
-		Scribe_Values.Look(ref applyQuality, "applyQuality");
-		Scribe_Values.Look(ref showInStorageButton, "showInStorageButton", true);
-		Scribe_Values.Look(ref showApparelCount, "showApparelCount", true);
-		Scribe_Values.Look(ref addFloatMenu, "addFloatMenu", true);
+		Scribe_Values.Look(ref disableAddedUI, nameof(disableAddedUI));
+		Scribe_Values.Look(ref collapseByLayer, nameof(collapseByLayer), true);
+		Scribe_Values.Look(ref syncFilter, nameof(syncFilter), true);
+		Scribe_Values.Look(ref apparelListMode, nameof(apparelListMode));
+		Scribe_Values.Look(ref moveToBottom, nameof(moveToBottom));
+		Scribe_Values.Look(ref hideUnregistrable, nameof(hideUnregistrable));
+		Scribe_Values.Look(ref showAddBillsButton, nameof(showAddBillsButton), true);
+		Scribe_Values.Look(ref ignoreBillLimit, nameof(ignoreBillLimit));
+		Scribe_Values.Look(ref showTooltips, nameof(showTooltips), true);
+		Scribe_Values.Look(ref currentlyResearched, nameof(currentlyResearched));
+		Scribe_Values.Look(ref showResearchedButton, nameof(showResearchedButton), true);
+		Scribe_Values.Look(ref currentlyInStorage, nameof(currentlyInStorage));
+		Scribe_Values.Look(ref applyHitPoints, nameof(applyHitPoints));
+		Scribe_Values.Look(ref applyQuality, nameof(applyQuality));
+		Scribe_Values.Look(ref showInStorageButton, nameof(showInStorageButton), true);
+		Scribe_Values.Look(ref showApparelCount, nameof(showApparelCount), true);
+		Scribe_Values.Look(ref addFloatMenu, nameof(addFloatMenu), true);
+		Scribe_Values.Look(ref defaultManualPolicyOrder, nameof(defaultManualPolicyOrder));
 		base.ExposeData();
 	}
 }

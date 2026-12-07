@@ -57,6 +57,7 @@ public sealed class Dialog_ManageApparelPoliciesEx : Dialog_ManageApparelPolicie
 	private QualityRange? curFilterQualityRange;
 	private Rot4 pawnPreviewRot = Rot4.South;
 	private readonly List<ApparelLayerDef> OrderedLayerDefs;
+	internal readonly PolicyReorderWidget policyReorderWidget;
 	
 	private static readonly CachedTexture ForColonistsTex = new ("UI/Commands/ForColonists");
 	private static readonly Dictionary<Gender, XDocument> SVGs = [];
@@ -85,6 +86,7 @@ public sealed class Dialog_ManageApparelPoliciesEx : Dialog_ManageApparelPolicie
 	//選択されたポーンを受け取ってOutfit情報だけをDialog_ManageOutfitsのコンストラクタに渡す
 	public Dialog_ManageApparelPoliciesEx(Pawn selectedPawn) : base(selectedPawn?.outfits.CurrentApparelPolicy)
 	{
+		policyReorderWidget = new PolicyReorderWidget(ChooseYourOutfit.Settings.defaultManualPolicyOrder);
 		if (ChooseYourOutfit.Settings.disableAddedUI) return;
 
 		statsReporter = new StatsReporter(this);
@@ -188,6 +190,9 @@ public sealed class Dialog_ManageApparelPoliciesEx : Dialog_ManageApparelPolicie
 
 	public override void DoWindowContents(Rect inRect)
 	{
+		if (!ChooseYourOutfit.Settings.disableAddedUI && Patch_ApparelPolicyListingOrder_DoPolicyListing.Applied)
+			policyReorderWidget.BeginListing(inRect, OffsetHeaderY);
+
 		if (ChooseYourOutfit.Settings.disableAddedUI || SelectedPolicy is null)
 		{
 			base.DoWindowContents(inRect);

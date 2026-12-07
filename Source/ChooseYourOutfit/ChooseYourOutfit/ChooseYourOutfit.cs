@@ -22,6 +22,8 @@ public class ChooseYourOutfit : Mod
 		listingStandard.CheckboxLabeled("CYO.Settings.DisableAddedUI".Translate(), ref Settings.disableAddedUI);
 		if (!Settings.disableAddedUI)
 		{
+			listingStandard.CheckboxLabeled("CYO.Settings.DefaultManualPolicyOrder".Translate(),
+				ref Settings.defaultManualPolicyOrder);
 			listingStandard.CheckboxLabeled("CYO.Settings.CollapseByLayer".Translate(), ref Settings.collapseByLayer);
 			listingStandard.CheckboxLabeled("CYO.Settings.SyncFilter".Translate(), ref Settings.syncFilter);
 			listingStandard.CheckboxLabeled("CYO.Settings.ApparelListMode".Translate(), ref Settings.apparelListMode);

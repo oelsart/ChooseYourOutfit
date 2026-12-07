@@ -10,6 +10,8 @@
   <CYO.ApplyQuality>Apply Quality Filter</CYO.ApplyQuality>
   <CYO.SelectedApparels>Selected Apparels</CYO.SelectedApparels>
   <CYO.Preview>Preview</CYO.Preview>
+  <CYO.PolicySort.Label>Sort: Label (vanilla)</CYO.PolicySort.Label>
+  <CYO.PolicySort.Manual>Sort: Manual</CYO.PolicySort.Manual>
   <CYO.RemoveApparelFromFilter>Remove {0} from {1}</CYO.RemoveApparelFromFilter>
   <CYO.AddApparelToFilter>Add {0} to {1}</CYO.AddApparelToFilter>
   <CYO.AddApparelToAllPolicies>Add {0} to All Policies</CYO.AddApparelToAllPolicies>
@@ -34,6 +36,7 @@
   <CYO.Tip.SortButton>Sort apparel list by the value of this status.\nNote that data is sorted by the value of the material selected with the material button on the info card.</CYO.Tip.SortButton>
   <CYO.Tip.PinButton>Pinning status entries to the top of the list.</CYO.Tip.PinButton>
   <CYO.Tip.ApplyToFilter>Apply pawn's current apparels to the filter.\nEverything else will be set to disallow.</CYO.Tip.ApplyToFilter>
+  <CYO.Tip.PolicySort>Switch between label sorting (vanilla) and the saved list order.\nIn manual order, drag the handle on a policy to reorder it. The default policy remains first.</CYO.Tip.PolicySort>
   
   <CYO.AddBills>Add Bills To WorkTables</CYO.AddBills>
   <CYO.AddBillsConfirm.Desc>Try to add the bills that make selected apparels to the worktables.\nDo you really want to run it?</CYO.AddBillsConfirm.Desc>
@@ -47,6 +50,7 @@
   <CYO.AddBills.Success>Successfully created the bill!</CYO.AddBills.Success>
   
   <CYO.Settings.DisableAddedUI>Disable UI added by mod.</CYO.Settings.DisableAddedUI>
+  <CYO.Settings.DefaultManualPolicyOrder>Open apparel policies in manual order by default (off: label sort, vanilla).</CYO.Settings.DefaultManualPolicyOrder>
   <CYO.Settings.CollapseByLayer>Selected apparel Lists are collapsed by layer as default.</CYO.Settings.CollapseByLayer>
   <CYO.Settings.SyncFilter>Sync selected apparels to filters in real time (If this is off, sync with button).</CYO.Settings.SyncFilter>
   <CYO.Settings.ApparelListMode>Hide apparel that cannot be worn together with the selected apparels.</CYO.Settings.ApparelListMode>
