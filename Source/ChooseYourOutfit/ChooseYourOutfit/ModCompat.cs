@@ -49,9 +49,11 @@ public static class ModCompat
 					var mod = (Mod)AccessTools.Field("ProstheticNoMissingBodyParts.ProstheticNoMissingBodyPartsMod:mod")
 						?.GetValue(null);
 					Settings = (ModSettings)AccessTools
-						.Field("ProstheticNoMissingBodyParts.ProstheticNoMissingBodyPartsMod:settings")?.GetValue(mod);
+						.PropertyGetter("ProstheticNoMissingBodyParts.ProstheticNoMissingBodyPartsMod:settings")?.Invoke(mod, []);
 					var t_ProstheticNoMissingBodyPartsSettings =
-						AccessTools.TypeByName("ProstheticNoMissingBodyParts.ProstheticNoMissingBodyPartsSettings");
+						GenTypes.GetTypeInAnyAssembly(
+							"ProstheticNoMissingBodyParts.ProstheticNoMissingBodyPartsSettings", 
+							"ProstheticNoMissingBodyParts");
 					ArmsWhitelist =
 						AccessTools.FieldRefAccess<List<string>>(t_ProstheticNoMissingBodyPartsSettings, "ArmsWhitelist");
 					FeetWhitelist =
